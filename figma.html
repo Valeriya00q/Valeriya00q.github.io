@@ -5,511 +5,107 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Здоровые лапки - Ветеринарная клиника</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: #f4f4f4;
-            color: #333;
-            line-height: 1.5;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f4f4; color: #333; line-height: 1.5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
         /* Шапка */
-        header {
-            background-color: #7b7b7b;
-            color: white;
-            padding: 15px 0;
-        }
+        header { background-color: #7b7b7b; color: white; padding: 15px 0; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .logo-area { display: flex; align-items: center; gap: 15px; font-weight: bold; font-size: 1.2rem; }
+        .logo-img { width: 50px; height: 40px; background-color: #ccc; border: 1px solid #555; position: relative; }
+        .logo-img::before, .logo-img::after { content: ''; position: absolute; top: 50%; left: 50%; width: 100%; height: 1px; background-color: #555; transform: translate(-50%, -50%) rotate(45deg); }
+        .logo-img::after { transform: translate(-50%, -50%) rotate(-45deg); }
+        .nav-links { display: flex; gap: 20px; font-size: 0.9rem; }
+        .nav-links a { color: white; text-decoration: none; border-bottom: 1px solid transparent; }
+        .nav-links a:hover { border-bottom: 1px solid white; }
+        .auth-area { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; }
+        .search-bar { background-color: white; border-radius: 20px; padding: 5px 10px; display: flex; align-items: center; color: #333; }
+        .search-bar span { font-size: 1.1rem; margin-right: 5px; }
+        .search-bar input { border: none; outline: none; font-size: 0.8rem; width: 120px; }
+        .login-btn { color: white; text-decoration: none; cursor: pointer; padding: 5px 10px; border: 1px solid transparent; border-radius: 4px; }
+        .login-btn:hover { border-color: white; }
 
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-
-        .logo-img {
-            width: 50px;
-            height: 40px;
-            background-color: #ccc;
-            border: 1px solid #555;
-            position: relative;
-        }
-        .logo-img::before, .logo-img::after {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            width: 100%; height: 1px;
-            background-color: #555;
-            transform: translate(-50%, -50%) rotate(45deg);
-        }
-        .logo-img::after {
-            transform: translate(-50%, -50%) rotate(-45deg);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 20px;
-            font-size: 0.9rem;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            border-bottom: 1px solid transparent;
-        }
-        .nav-links a:hover {
-            border-bottom: 1px solid white;
-        }
-
-        .auth-area {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.85rem;
-        }
-
-        .search-bar {
-            background-color: white;
-            border-radius: 20px;
-            padding: 5px 10px;
-            display: flex;
-            align-items: center;
-            color: #333;
-        }
-        .search-bar span {
-            font-size: 1.1rem;
-            margin-right: 5px;
-        }
-        .search-bar input {
-            border: none;
-            outline: none;
-            font-size: 0.8rem;
-            width: 120px;
-        }
-
-        /* Кнопка "Личный кабинет" */
-        .login-btn {
-            color: white;
-            text-decoration: none;
-            cursor: pointer;
-            padding: 5px 10px;
-            border: 1px solid transparent;
-            border-radius: 4px;
-        }
-        .login-btn:hover {
-            border-color: white;
-        }
-
-        /* Стили модального окна */
+        /* Модальное окно */
         .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(255, 204, 213, 0.8);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            overflow-y: auto;
-            backdrop-filter: blur(5px);
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(255, 204, 213, 0.8); z-index: 1000;
+            justify-content: center; align-items: center; overflow-y: auto; backdrop-filter: blur(5px);
         }
-
         .modal-content {
-            background-color: #fff0f3; 
-            padding: 40px 50px;
-            border-radius: 80px; 
-            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: relative;
-            border: 3px solid #ffb3c1;
-            max-width: 90%;
-            max-height: 90vh;
-            overflow-y: auto;
+            background-color: #fff0f3; padding: 40px 50px; border-radius: 80px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3); display: flex;
+            flex-direction: column; align-items: center; position: relative;
+            border: 3px solid #ffb3c1; max-width: 90%; max-height: 90vh; overflow-y: auto;
         }
-
         .close-modal {
-            position: absolute;
-            top: 15px;
-            right: 25px;
-            font-size: 30px;
-            cursor: pointer;
-            color: #ff4d6d;
-            font-weight: bold;
-            border: none;
-            background: none;
-            z-index: 10;
+            position: absolute; top: 15px; right: 25px; font-size: 30px;
+            cursor: pointer; color: #ff4d6d; font-weight: bold; border: none; background: none; z-index: 10;
         }
+        .star { position: absolute; user-select: none; z-index: 0; opacity: 0.65; animation: spin 6s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        /* Звёздочки */
-        .star {
-            position: absolute;
-            user-select: none;
-            z-index: 0;
-            opacity: 0.65;
-            animation: spin 6s linear infinite;
+        .modal-content button {
+            padding: 12px 20px; font-size: 16px; cursor: pointer; border: none;
+            border-radius: 25px; margin: 8px 5px; transition: transform 0.2s, opacity 0.2s;
+            font-weight: bold; z-index: 1; width: 100%;
         }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Внутренние элементы формы */
-        .modal-content button { 
-            padding: 12px 20px; 
-            font-size: 16px; 
-            cursor: pointer; 
-            border: none; 
-            border-radius: 25px; 
-            margin: 8px 5px; 
-            transition: transform 0.2s, opacity 0.2s;
-            font-weight: bold;
-            z-index: 1;
-            width: 100%;
-        }
-        .modal-content button:hover {
-            transform: scale(1.05);
-            opacity: 0.9;
-        }
-
+        .modal-content button:hover { transform: scale(1.05); opacity: 0.9; }
         #login-btn { background-color: #ff7597; color: white; }
         #google-btn { background-color: #ff9ebb; color: white; }
         #logout-btn { background-color: #d73a49; color: white; display: none; }
-        
         #user-info { margin-top: 20px; text-align: center; z-index: 1; color: #4a001f; font-weight: bold; }
         .avatar { width: 100px; height: 100px; border-radius: 50%; border: 3px solid #ffccd5; object-fit: cover; }
         .cat-avatar { width: 120px; height: 120px; border-radius: 50%; border: 3px solid #ffb3c1; object-fit: cover; }
-        
-        .email-box { 
-            margin-top: 15px; 
-            padding: 10px 0 0 0; 
-            display: flex; 
-            flex-direction: column; 
-            gap: 10px; 
-            width: 250px; 
-            z-index: 1;
-        }
-        
-        .email-box input { 
-            padding: 10px 15px; 
-            border: 2px solid #ffccd5; 
-            border-radius: 20px; 
-            outline: none;
-            font-size: 14px;
-            background-color: #fff;
-            width: 100%;
-        }
-        .email-box input:focus {
-            border-color: #ff85a1;
-        }
+        .email-box { margin-top: 15px; padding: 10px 0 0 0; display: flex; flex-direction: column; gap: 10px; width: 250px; z-index: 1; }
+        .email-box input { padding: 10px 15px; border: 2px solid #ffccd5; border-radius: 20px; outline: none; font-size: 14px; background-color: #fff; width: 100%; }
+        .email-box input:focus { border-color: #ff85a1; }
 
-        /* Остальной дизайн сайта */
-        .info-section {
-            background-color: #e0e0e0;
-            padding: 30px 0;
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 30px;
-        }
-
-        .clinic-title {
-            font-size: 1.5rem;
-            font-weight: bold;
-            margin-bottom: 15px;
-            grid-column: 1 / -1;
-        }
-
-        .info-img-block {
-            display: flex;
-            gap: 20px;
-        }
-
-        .info-img-placeholder {
-            width: 300px;
-            height: 200px;
-            background-color: #d1d1d1;
-            border: 1px solid #aaa;
-            position: relative;
-            flex-shrink: 0;
-        }
-        .info-img-placeholder::before, .info-img-placeholder::after {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            width: 100%; height: 1px;
-            background-color: #999;
-            transform: translate(-50%, -50%) rotate(45deg);
-        }
-        .info-img-placeholder::after {
-            transform: translate(-50%, -50%) rotate(-45deg);
-        }
-
-        .info-text h3 {
-            font-size: 1.1rem;
-            margin-bottom: 10px;
-        }
-
-        .info-text ul {
-            list-style: none;
-            font-size: 0.9rem;
-        }
-        .info-text li {
-            margin-bottom: 5px;
-        }
-
-        .doctors-section {
-            background-color: #e6e6e6;
-            padding: 30px 0;
-        }
-
-        .doctors-title {
-            font-size: 1.5rem;
-            font-weight: bold;
-            margin-bottom: 25px;
-        }
-
-        .doctors-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        .doctor-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .doctor-img {
-            width: 100%;
-            aspect-ratio: 3/4;
-            background-color: #d1d1d1;
-            border: 1px solid #aaa;
-            position: relative;
-            margin-bottom: 10px;
-        }
-        .doctor-img::before, .doctor-img::after {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            width: 100%; height: 1px;
-            background-color: #999;
-            transform: translate(-50%, -50%) rotate(45deg);
-        }
-        .doctor-img::after {
-            transform: translate(-50%, -50%) rotate(-45deg);
-        }
-
-        .doctor-info-box {
-            background-color: #fff;
-            border: 1px solid #aaa;
-            border-radius: 5px;
-            padding: 10px;
-            text-align: center;
-            font-size: 0.85rem;
-            width: 100%;
-            min-height: 60px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .doctor-info-box strong {
-            display: block;
-            margin-bottom: 2px;
-        }
-
-        .reviews-section {
-            background-color: #dcdcdc;
-            padding: 30px 0;
-            border-top: 1px solid #ccc;
-        }
-
-        .reviews-title {
-            font-size: 1.5rem;
-            font-weight: bold;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .reviews-title span {
-            font-size: 1.2rem;
-        }
-
-        .review-card {
-            background-color: white;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 15px;
-            display: flex;
-            gap: 15px;
-            align-items: flex-start;
-        }
-
-        .review-avatar {
-            width: 50px;
-            height: 50px;
-            background-color: #d1d1d1;
-            border-radius: 50%;
-            border: 1px solid #aaa;
-            position: relative;
-            flex-shrink: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 10px;
-            color: #666;
-        }
-        .review-avatar::before, .review-avatar::after {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            width: 80%; height: 1px;
-            background-color: #999;
-            transform: translate(-50%, -50%) rotate(45deg);
-        }
-        .review-avatar::after {
-            transform: translate(-50%, -50%) rotate(-45deg);
-        }
-
-        .review-content {
-            flex-grow: 1;
-        }
-
-        .review-author {
-            font-weight: bold;
-            font-size: 0.95rem;
-            margin-bottom: 5px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .review-details {
-            font-size: 0.85rem;
-            color: #555;
-        }
-
-        .review-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            font-size: 1.2rem;
-            color: #666;
-        }
-
-        footer {
-            background-color: #8c8c8c;
-            color: white;
-            padding: 40px 0;
-            font-size: 0.85rem;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 30px;
-        }
-
-        .footer-logo {
-            width: 120px;
-            height: 100px;
-            background-color: #d1d1d1;
-            border: 1px solid #aaa;
-            position: relative;
-        }
-        .footer-logo::before, .footer-logo::after {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            width: 100%; height: 1px;
-            background-color: #999;
-            transform: translate(-50%, -50%) rotate(45deg);
-        }
-        .footer-logo::after {
-            transform: translate(-50%, -50%) rotate(-45deg);
-        }
-
-        .footer-links-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        .footer-col h4 {
-            margin-bottom: 15px;
-            font-size: 0.95rem;
-            font-weight: 600;
-        }
-
-        .footer-col ul {
-            list-style: none;
-        }
-
-        .footer-col li {
-            margin-bottom: 8px;
-        }
-
-        .footer-col a {
-            color: #eee;
-            text-decoration: none;
-        }
-        .footer-col a:hover {
-            text-decoration: underline;
-        }
-
-        .social-icons {
-            display: flex;
-            gap: 10px;
-            justify-content: flex-end;
-            margin-top: 20px;
-        }
-        
-        .social-icon {
-            width: 30px;
-            height: 30px;
-            background-color: #444;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-size: 0.7rem;
-            text-decoration: none;
-        }
-
-        .copyright {
-            grid-column: 2 / -1;
-            text-align: right;
-            font-size: 0.75rem;
-            margin-top: 20px;
-            opacity: 0.8;
-        }
+        /* Остальной сайт (стили не менял) */
+        .info-section { background-color: #e0e0e0; padding: 30px 0; }
+        .info-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+        .clinic-title { font-size: 1.5rem; font-weight: bold; margin-bottom: 15px; grid-column: 1 / -1; }
+        .info-img-block { display: flex; gap: 20px; }
+        .info-img-placeholder { width: 300px; height: 200px; background-color: #d1d1d1; border: 1px solid #aaa; position: relative; flex-shrink: 0; }
+        .info-img-placeholder::before, .info-img-placeholder::after { content: ''; position: absolute; top: 50%; left: 50%; width: 100%; height: 1px; background-color: #999; transform: translate(-50%, -50%) rotate(45deg); }
+        .info-img-placeholder::after { transform: translate(-50%, -50%) rotate(-45deg); }
+        .info-text h3 { font-size: 1.1rem; margin-bottom: 10px; }
+        .info-text ul { list-style: none; font-size: 0.9rem; }
+        .info-text li { margin-bottom: 5px; }
+        .doctors-section { background-color: #e6e6e6; padding: 30px 0; }
+        .doctors-title { font-size: 1.5rem; font-weight: bold; margin-bottom: 25px; }
+        .doctors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .doctor-card { display: flex; flex-direction: column; align-items: center; }
+        .doctor-img { width: 100%; aspect-ratio: 3/4; background-color: #d1d1d1; border: 1px solid #aaa; position: relative; margin-bottom: 10px; }
+        .doctor-img::before, .doctor-img::after { content: ''; position: absolute; top: 50%; left: 50%; width: 100%; height: 1px; background-color: #999; transform: translate(-50%, -50%) rotate(45deg); }
+        .doctor-img::after { transform: translate(-50%, -50%) rotate(-45deg); }
+        .doctor-info-box { background-color: #fff; border: 1px solid #aaa; border-radius: 5px; padding: 10px; text-align: center; font-size: 0.85rem; width: 100%; min-height: 60px; display: flex; flex-direction: column; justify-content: center; }
+        .doctor-info-box strong { display: block; margin-bottom: 2px; }
+        .reviews-section { background-color: #dcdcdc; padding: 30px 0; border-top: 1px solid #ccc; }
+        .reviews-title { font-size: 1.5rem; font-weight: bold; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .reviews-title span { font-size: 1.2rem; }
+        .review-card { background-color: white; border-radius: 10px; padding: 15px; margin-bottom: 15px; display: flex; gap: 15px; align-items: flex-start; }
+        .review-avatar { width: 50px; height: 50px; background-color: #d1d1d1; border-radius: 50%; border: 1px solid #aaa; position: relative; flex-shrink: 0; display: flex; justify-content: center; align-items: center; font-size: 10px; color: #666; }
+        .review-avatar::before, .review-avatar::after { content: ''; position: absolute; top: 50%; left: 50%; width: 80%; height: 1px; background-color: #999; transform: translate(-50%, -50%) rotate(45deg); }
+        .review-avatar::after { transform: translate(-50%, -50%) rotate(-45deg); }
+        .review-content { flex-grow: 1; }
+        .review-author { font-weight: bold; font-size: 0.95rem; margin-bottom: 5px; display: flex; align-items: center; gap: 5px; }
+        .review-details { font-size: 0.85rem; color: #555; }
+        .review-actions { display: flex; flex-direction: column; gap: 5px; font-size: 1.2rem; color: #666; }
+        footer { background-color: #8c8c8c; color: white; padding: 40px 0; font-size: 0.85rem; }
+        .footer-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; }
+        .footer-logo { width: 120px; height: 100px; background-color: #d1d1d1; border: 1px solid #aaa; position: relative; }
+        .footer-logo::before, .footer-logo::after { content: ''; position: absolute; top: 50%; left: 50%; width: 100%; height: 1px; background-color: #999; transform: translate(-50%, -50%) rotate(45deg); }
+        .footer-logo::after { transform: translate(-50%, -50%) rotate(-45deg); }
+        .footer-links-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .footer-col h4 { margin-bottom: 15px; font-size: 0.95rem; font-weight: 600; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 8px; }
+        .footer-col a { color: #eee; text-decoration: none; }
+        .footer-col a:hover { text-decoration: underline; }
+        .social-icons { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+        .social-icon { width: 30px; height: 30px; background-color: #444; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 0.7rem; text-decoration: none; }
+        .copyright { grid-column: 2 / -1; text-align: right; font-size: 0.75rem; margin-top: 20px; opacity: 0.8; }
 
         @media (max-width: 900px) {
             .doctors-grid { grid-template-columns: repeat(2, 1fr); }
@@ -519,7 +115,6 @@
             .copyright { grid-column: 1 / -1; text-align: left; }
             .modal-content { padding: 20px; border-radius: 40px; }
         }
-
         @media (max-width: 600px) {
             .header-content { flex-direction: column; gap: 15px; }
             .nav-links { flex-wrap: wrap; justify-content: center; }
@@ -552,18 +147,16 @@
                     <span>&#128269;</span>
                     <input type="text" placeholder="">
                 </div>
-                <!-- Кнопка вызова модального окна -->
                 <a href="#" class="login-btn" id="open-modal-btn">Личный кабинет</a>
             </div>
         </div>
     </header>
 
-    <!-- МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ -->
+    <!-- МОДАЛЬНОЕ ОКНО (с твоим дизайном) -->
     <div class="modal-overlay" id="auth-modal">
         <div class="modal-content">
             <button class="close-modal" id="close-modal-btn">&times;</button>
             
-            <!-- Звёздочки на фоне -->
             <div class="star" style="top: 5%; left: 5%; font-size: 1.5rem; animation-duration: 4s;">⭐</div>
             <div class="star" style="top: 15%; left: 25%; font-size: 2rem; animation-duration: 6s;">⭐</div>
             <div class="star" style="top: 8%; right: 15%; font-size: 1.3rem; animation-duration: 5s;">⭐</div>
@@ -583,23 +176,7 @@
             <div style="position: relative; display: inline-block; margin-bottom: 15px; z-index: 1;">
                 <img id="cat-avatar" class="cat-avatar" src="https://i.pinimg.com/564x/6a/1c/fe/6a1cfe590567a6d4a1699365ce7f107c.jpg" alt="Котик">
                 <button id="add-avatar-btn" style="
-                    position: absolute; 
-                    bottom: 5px; 
-                    right: 5px; 
-                    width: 32px; 
-                    height: 32px; 
-                    border-radius: 50%; 
-                    background-color: #ff85a1; 
-                    color: white; 
-                    border: 2px solid #fff0f3; 
-                    font-size: 18px; 
-                    display: flex; 
-                    align-items: center; 
-                    justify-content: center; 
-                    cursor: pointer; 
-                    padding: 0;
-                    margin: 0;
-                    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                    position: absolute; bottom: 5px; right: 5px; width: 32px; height: 32px; border-radius: 50%; background-color: #ff85a1; color: white; border: 2px solid #fff0f3; font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; margin: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
                 ">+</button>
                 <input type="file" id="avatar-file-input" accept="image/*" style="display: none;">
             </div>
@@ -620,7 +197,7 @@
         </div>
     </div>
 
-    <!-- ОСНОВНОЙ КОНТЕНТ САЙТА -->
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
     <section class="info-section">
         <div class="container">
             <div class="clinic-title">Ветеринарная клиника "Здоровые лапки"</div>
@@ -706,7 +283,7 @@
         </div>
     </footer>
 
-    <!-- СКРИПТЫ -->
+    <!-- СКРИПТЫ С ТВОИМ РЕАЛЬНЫМ КЛЮЧОМ -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
         import { 
@@ -715,15 +292,15 @@
             signOut, onAuthStateChanged 
         } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
 
-        // ВСТАВЬ СВОИ КЛЮЧИ СЮДА (вместо ТВОЙ_API_KEY)
+        // ВОТ ТВОЙ РАБОЧИЙ КЛЮЧ (я его вернул)
         const firebaseConfig = {
-            apiKey: "ТВОЙ_API_KEY",
-            authDomain: "vvvv-6109a.firebaseapp.com",
-            projectId: "vvvv-6109a",
-            storageBucket: "vvvv-6109a.firebasestorage.app",
-            messagingSenderId: "41317582664",
-            appId: "1:41317582664:web:99f5b1e08ab2afbff2d57d",
-            measurementId: "G-F6C6BEHJBL"
+          apiKey: "AIzaSyAOuLCkuAqeq5GTzbWDRHxqQOhM0PZKnZE",
+          authDomain: "vvvv-6109a.firebaseapp.com",
+          projectId: "vvvv-6109a",
+          storageBucket: "vvvv-6109a.firebasestorage.app",
+          messagingSenderId: "41317582664",
+          appId: "1:41317582664:web:99f5b1e08ab2afbff2d57d",
+          measurementId: "G-F6C6BEHJBL"
         };
 
         const app = initializeApp(firebaseConfig);
@@ -731,12 +308,10 @@
         const githubProvider = new GithubAuthProvider();
         const googleProvider = new GoogleAuthProvider();
 
-        // Элементы модального окна
         const authModal = document.getElementById('auth-modal');
         const openModalBtn = document.getElementById('open-modal-btn');
         const closeModalBtn = document.getElementById('close-modal-btn');
 
-        // Открытие и закрытие модального окна
         openModalBtn.addEventListener('click', (e) => {
             e.preventDefault();
             authModal.style.display = 'flex';
@@ -746,14 +321,12 @@
             authModal.style.display = 'none';
         });
 
-        // Закрытие по клику вне окна
         window.addEventListener('click', (event) => {
             if (event.target === authModal) {
                 authModal.style.display = 'none';
             }
         });
 
-        // Элементы внутри формы
         const loginBtn = document.getElementById('login-btn');
         const googleBtn = document.getElementById('google-btn');
         const registerBtn = document.getElementById('register-btn');
