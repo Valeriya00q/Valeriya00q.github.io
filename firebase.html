@@ -58,8 +58,9 @@
       opacity: 0.9;
     }
 
-    #login-btn { background-color: #24292e; color: white; width: 100%; }
-    #google-btn { background-color: #4285F4; color: white; width: 100%; }
+    /* Розовые кнопки входа через сторонние сервисы */
+    #login-btn { background-color: #ff7597; color: white; width: 100%; }
+    #google-btn { background-color: #ff9ebb; color: white; width: 100%; }
     #logout-btn { background-color: #d73a49; color: white; display: none; border-radius: 25px; z-index: 1; }
     
     #user-info { margin-top: 20px; text-align: center; z-index: 1; color: #4a001f; font-weight: bold; }
@@ -108,7 +109,6 @@
   <div class="star" style="top: 15%; right: 45%; font-size: 1.4rem; animation-duration: 4.5s;">⭐</div>
 
   <div id="auth-container">
-    <!-- Контейнер для аватарки и кнопки плюсика -->
     <div style="position: relative; display: inline-block; margin-bottom: 15px;">
       <img id="cat-avatar" class="cat-avatar" src="https://i.pinimg.com/564x/6a/1c/fe/6a1cfe590567a6d4a1699365ce7f107c.jpg" alt="Котик">
       <button id="add-avatar-btn" style="
@@ -187,7 +187,6 @@
     const passwordInput = document.getElementById('password-input');
     const togglePasswordBtn = document.getElementById('toggle-password-btn');
     
-    // Новые элементы для загрузки аватарки
     const catAvatar = document.getElementById('cat-avatar');
     const addAvatarBtn = document.getElementById('add-avatar-btn');
     const avatarFileInput = document.getElementById('avatar-file-input');
@@ -209,7 +208,6 @@
       }
     });
 
-    // Логика кнопки-плюсика
     addAvatarBtn.addEventListener('click', () => {
       avatarFileInput.click();
     });
