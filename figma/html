@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Здоровые лапки - Ветеринарная клиника</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        /* Общие стили для контейнера */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка (Header) */
+        header {
+            background-color: #7b7b7b;
+            color: white;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 40px;
+            background-color: #ccc;
+            border: 1px solid #555;
+            position: relative;
+        }
+        .logo-img::before, .logo-img::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 100%; height: 1px;
+            background-color: #555;
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+        .logo-img::after {
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+        .nav-links a:hover {
+            border-bottom: 1px solid white;
+        }
+
+        .auth-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+
+        .search-bar {
+            background-color: white;
+            border-radius: 20px;
+            padding: 5px 10px;
+            display: flex;
+            align-items: center;
+            color: #333;
+        }
+        .search-bar span {
+            font-size: 1.1rem;
+            margin-right: 5px;
+        }
+        .search-bar input {
+            border: none;
+            outline: none;
+            font-size: 0.8rem;
+            width: 120px;
+        }
+
+        .login-btn {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Блок информации о клинике */
+        .info-section {
+            background-color: #e0e0e0;
+            padding: 30px 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .clinic-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            grid-column: 1 / -1;
+        }
+
+        .info-img-block {
+            display: flex;
+            gap: 20px;
+        }
+
+        .info-img-placeholder {
+            width: 300px;
+            height: 200px;
+            background-color: #d1d1d1;
+            border: 1px solid #aaa;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .info-img-placeholder::before, .info-img-placeholder::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 100%; height: 1px;
+            background-color: #999;
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+        .info-img-placeholder::after {
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+
+        .info-text h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .info-text ul {
+            list-style: none;
+            font-size: 0.9rem;
+        }
+        .info-text li {
+            margin-bottom: 5px;
+        }
+
+        /* Секция Врачи */
+        .doctors-section {
+            background-color: #e6e6e6;
+            padding: 30px 0;
+        }
+
+        .doctors-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .doctor-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .doctor-img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background-color: #d1d1d1;
+            border: 1px solid #aaa;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        .doctor-img::before, .doctor-img::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 100%; height: 1px;
+            background-color: #999;
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+        .doctor-img::after {
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+
+        .doctor-info-box {
+            background-color: #fff;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.85rem;
+            width: 100%;
+            min-height: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .doctor-info-box strong {
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* Секция Отзывы */
+        .reviews-section {
+            background-color: #dcdcdc;
+            padding: 30px 0;
+            border-top: 1px solid #ccc;
+        }
+
+        .reviews-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .reviews-title span {
+            font-size: 1.2rem;
+        }
+
+        .review-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            background-color: #d1d1d1;
+            border-radius: 50%;
+            border: 1px solid #aaa;
+            position: relative;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 10px;
+            color: #666;
+        }
+        .review-avatar::before, .review-avatar::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 80%; height: 1px;
+            background-color: #999;
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+        .review-avatar::after {
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+
+        .review-content {
+            flex-grow: 1;
+        }
+
+        .review-author {
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .review-details {
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .review-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        /* Подвал (Footer) */
+        footer {
+            background-color: #8c8c8c;
+            color: white;
+            padding: 40px 0;
+            font-size: 0.85rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .footer-logo {
+            width: 120px;
+            height: 100px;
+            background-color: #d1d1d1;
+            border: 1px solid #aaa;
+            position: relative;
+        }
+        .footer-logo::before, .footer-logo::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 100%; height: 1px;
+            background-color: #999;
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+        .footer-logo::after {
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+
+        .footer-links-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col a {
+            color: #eee;
+            text-decoration: none;
+        }
+        .footer-col a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 30px;
+            height: 30px;
+            background-color: #444;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 0.7rem;
+            text-decoration: none;
+        }
+
+        .copyright {
+            grid-column: 2 / -1;
+            text-align: right;
+            font-size: 0.75rem;
+            margin-top: 20px;
+            opacity: 0.8;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 900px) {
+            .doctors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-links-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .copyright {
+                grid-column: 1 / -1;
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .info-img-block {
+                flex-direction: column;
+            }
+            .info-img-placeholder {
+                width: 100%;
+            }
+            .doctors-grid {
+                grid-template-columns: 1fr;
+            }
+            .review-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .review-actions {
+                flex-direction: row;
+                justify-content: center;
+            }
+            .footer-links-grid {
+                grid-template-columns: 1fr;
+            }
+            .social-icons {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-area">
+                <div class="logo-img"></div>
+                <span>Здоровые лапки</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#">Главная</a>
+                <a href="#">Клиники</a>
+                <a href="#">Услуги</a>
+                <a href="#">Отзывы</a>
+            </nav>
+            <div class="auth-area">
+                <div class="search-bar">
+                    <span>&#128269;</span>
+                    <input type="text" placeholder="">
+                </div>
+                <a href="#" class="login-btn">Личный кабинет</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Блок с информацией -->
+    <section class="info-section">
+        <div class="container">
+            <div class="clinic-title">Ветеринарная клиника "Здоровые лапки"</div>
+            <div class="info-grid">
+                <div class="info-img-block">
+                    <div class="info-img-placeholder"></div>
+                    <div class="info-text">
+                        <h3>Информация о клинике</h3>
+                        <ul>
+                            <li>Адрес: ул. Приморская, 10</li>
+                            <li>График:</li>
+                            <li>Пн-Пт: 08-22</li>
+                            <li>Сб-Вс: 09-21</li>
+                            <li>Телефон: +7 (___) ___-__-__</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция Врачи -->
+    <section class="doctors-section">
+        <div class="container">
+            <div class="doctors-title">Врачи</div>
+            <div class="doctors-grid">
+                <!-- Врач 1 -->
+                <div class="doctor-card">
+                    <div class="doctor-img"></div>
+                    <div class="doctor-info-box">
+                        <strong>Фамилия имя</strong>
+                        <span>стаж работы</span>
+                        <span>специальность</span>
+                    </div>
+                </div>
+                <!-- Врач 2 -->
+                <div class="doctor-card">
+                    <div class="doctor-img"></div>
+                    <div class="doctor-info-box">
+                        <strong>Фамилия имя</strong>
+                        <span>стаж работы</span>
+                        <span>специальность</span>
+                    </div>
+                </div>
+                <!-- Врач 3 -->
+                <div class="doctor-card">
+                    <div class="doctor-img"></div>
+                    <div class="doctor-info-box">
+                        <strong>Фамилия имя</strong>
+                        <span>стаж работы</span>
+                        <span>специальность</span>
+                    </div>
+                </div>
+                <!-- Врач 4 -->
+                <div class="doctor-card">
+                    <div class="doctor-img"></div>
+                    <div class="doctor-info-box">
+                        <strong>Фамилия имя</strong>
+                        <span>стаж работы</span>
+                        <span>специальность</span>
+                    </div>
+                </div>
+                <!-- Врач 5 -->
+                <div class="doctor-card">
+                    <div class="doctor-img"></div>
+                    <div class="doctor-info-box">
+                        <strong>Фамилия имя</strong>
+                        <span>стаж работы</span>
+                        <span>специальность</span>
+                    </div>
+                </div>
+                <!-- Врач 6 -->
+                <div class="doctor-card">
+                    <div class="doctor-img"></div>
+                    <div class="doctor-info-box">
+                        <strong>Фамилия имя</strong>
+                        <span>стаж работы</span>
+                        <span>специальность</span>
+                    </div>
+                </div>
+                <!-- Врач 7 -->
+                <div class="doctor-card">
+                    <div class="doctor-img"></div>
+                    <div class="doctor-info-box">
+                        <strong>Фамилия имя</strong>
+                        <span>стаж работы</span>
+                        <span>специальность</span>
+                    </div>
+                </div>
+                <!-- Врач 8 -->
+                <div class="doctor-card">
+                    <div class="doctor-img"></div>
+                    <div class="doctor-info-box">
+                        <strong>Фамилия имя</strong>
+                        <span>стаж работы</span>
+                        <span>специальность</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция Отзывы -->
+    <section class="reviews-section">
+        <div class="container">
+            <div class="reviews-title">
+                <span>&#128100;</span> Отзывы о врачах
+            </div>
+            
+            <!-- Отзыв 1 -->
+            <div class="review-card">
+                <div class="review-avatar"></div>
+                <div class="review-content">
+                    <div class="review-author">Имя пользователя</div>
+                    <div class="review-details">
+                        <div>Оценка</div>
+                        <div>Комментарий</div>
+                        <div>Дата</div>
+                    </div>
+                </div>
+                <div class="review-actions">
+                    <span>&#128077;</span>
+                    <span>&#128078;</span>
+                </div>
+            </div>
+
+            <!-- Отзыв 2 -->
+            <div class="review-card">
+                <div class="review-avatar"></div>
+                <div class="review-content">
+                    <div class="review-author">Имя пользователя</div>
+                    <div class="review-details">
+                        <div>Оценка</div>
+                        <div>Комментарий</div>
+                        <div>Дата</div>
+                    </div>
+                </div>
+                <div class="review-actions">
+                    <span>&#128077;</span>
+                    <span>&#128078;</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo"></div>
+                </div>
+                <div class="footer-links-grid">
+                    <div class="footer-col">
+                        <h4>Услуги</h4>
+                        <ul>
+                            <li><a href="#">Вакцинация</a></li>
+                            <li><a href="#">Стерилизация</a></li>
+                            <li><a href="#">Диагностика</a></li>
+                            <li><a href="#">Хирургия</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>&nbsp;</h4>
+                        <ul>
+                            <li><a href="#">Офтальмология</a></li>
+                            <li><a href="#">Стоматология</a></li>
+                            <li><a href="#">Терапия</a></li>
+                            <li><a href="#">УЗИ диагностика</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>&nbsp;</h4>
+                        <ul>
+                            <li><a href="#">Лаборатория</a></li>
+                            <li><a href="#">Кардиология</a></li>
+                            <li><a href="#">Онкология</a></li>
+                            <li><a href="#">Ортопедия</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>&nbsp;</h4>
+                        <ul>
+                            <li><a href="#">Груминг</a></li>
+                            <li><a href="#">Зоогостиница</a></li>
+                            <li><a href="#">Вызов врача</a></li>
+                            <li><a href="#">Стационар</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-links-grid" style="margin-top: 20px;">
+                 <div class="footer-col">
+                    <h4>Клиника</h4>
+                    <ul>
+                        <li><a href="#">Врачи</a></li>
+                        <li><a href="#">Лицензии</a></li>
+                        <li><a href="#">Цены</a></li>
+                        <li><a href="#">Отзывы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>&nbsp;</h4>
+                    <ul>
+                        <li><a href="#">О клинике</a></li>
+                        <li><a href="#">Документы</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                     <h4>&nbsp;</h4>
+                </div>
+                 <div class="footer-col">
+                     <h4>&nbsp;</h4>
+                </div>
+            </div>
+
+            <div class="footer-links-grid" style="margin-top: 10px;">
+                <div class="footer-col" style="grid-column: span 2;">
+                     <h4>Онлайн-консультация</h4>
+                </div>
+                <div class="footer-col" style="grid-column: span 2; text-align: right;">
+                     <div class="social-icons">
+                         <a href="#" class="social-icon">VK</a>
+                         <a href="#" class="social-icon">TG</a>
+                     </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                Политика конфиденциальности<br>
+                Создание и продвижение медицинских сайтов
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
