@@ -13,12 +13,11 @@
       justify-content: center; 
       min-height: 100vh; 
       margin: 0; 
-      background-color: #ffccd5; /* Более темный розовый фон */
+      background-color: #ffccd5; 
       position: relative;
       overflow: hidden;
     }
 
-    /* Стили для вращающихся звездочек */
     .star {
       position: absolute;
       user-select: none;
@@ -32,11 +31,10 @@
       100% { transform: rotate(360deg); }
     }
 
-    /* Форма в виде нежного розового облака */
     #auth-container {
-      background-color: #fff0f3; /* Очень нежное розовое облако */
+      background-color: #fff0f3; 
       padding: 40px 50px;
-      border-radius: 100px 100px 80px 80px; /* Форма облака */
+      border-radius: 80px; 
       box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3);
       display: flex;
       flex-direction: column;
@@ -50,7 +48,7 @@
       font-size: 16px; 
       cursor: pointer; 
       border: none; 
-      border-radius: 25px; /* Скругленные кнопки */
+      border-radius: 25px; 
       margin: 8px 5px; 
       transition: transform 0.2s, opacity 0.2s;
       font-weight: bold;
@@ -65,7 +63,8 @@
     #logout-btn { background-color: #d73a49; color: white; display: none; border-radius: 25px; z-index: 1; }
     
     #user-info { margin-top: 20px; text-align: center; z-index: 1; color: #4a001f; font-weight: bold; }
-    .avatar { width: 100px; border-radius: 50%; margin-top: 10px; border: 3px solid #ffccd5; }
+    .avatar { width: 100px; height: 100px; border-radius: 50%; border: 3px solid #ffccd5; object-fit: cover; }
+    .cat-avatar { width: 120px; height: 120px; border-radius: 50%; border: 3px solid #ffb3c1; margin-bottom: 15px; object-fit: cover; }
     
     .email-box { 
       margin-top: 15px; 
@@ -91,27 +90,23 @@
 </head>
 <body>
 
-  <!-- Фоновые вращающиеся звездочки (разного размера и с разной скоростью) -->
   <div class="star" style="top: 8%; left: 8%; font-size: 2.2rem; animation-duration: 8s;">⭐</div>
   <div class="star" style="top: 22%; right: 10%; font-size: 1.6rem; animation-duration: 5s;">⭐</div>
   <div class="star" style="bottom: 12%; left: 14%; font-size: 2.5rem; animation-duration: 9s;">⭐</div>
   <div class="star" style="bottom: 22%; right: 8%; font-size: 1.8rem; animation-duration: 6s;">⭐</div>
-  <div class="star" style="top: 45%; left: 4%; font-size: 2rem; animation-duration: 7s;">⭐</div>
-  <div class="star" style="top: 5%; left: 42%; font-size: 1.5rem; animation-duration: 4s;">⭐</div>
-  <div class="star" style="top: 32%; left: 24%; font-size: 2.4rem; animation-duration: 10s;">⭐</div>
-  <div class="star" style="bottom: 35%; right: 22%; font-size: 1.7rem; animation-duration: 5.5s;">⭐</div>
-  <div class="star" style="bottom: 8%; left: 48%; font-size: 2.1rem; animation-duration: 7.5s;">⭐</div>
-  <div class="star" style="top: 52%; right: 6%; font-size: 1.9rem; animation-duration: 6.5s;">⭐</div>
-  <div class="star" style="top: 75%; left: 6%; font-size: 2.3rem; animation-duration: 8s;">⭐</div>
-  <div class="star" style="top: 15%; right: 45%; font-size: 1.4rem; animation-duration: 4.5s;">⭐</div>
 
   <div id="auth-container">
+    <!-- Аватарка котика сверху формы -->
+    <img class="cat-avatar" src="https://i.pinimg.com/564x/6a/1c/fe/6a1cfe590567a6d4a1699365ce7f107c.jpg" alt="Котик">
+
     <button id="login-btn">Войти через GitHub</button>
     <button id="google-btn">Войти через Google</button>
 
     <div class="email-box">
       <input type="email" id="email-input" placeholder="Электронная почта">
       <input type="password" id="password-input" placeholder="Пароль">
+      <!-- Кнопка показать/скрыть пароль -->
+      <button id="toggle-password-btn" style="background-color: #ffccd5; color: #4a001f; margin: 0 5px;">Показать пароль</button>
       <button id="register-btn" style="background-color: #28a745; color: white;">Регистрация</button>
       <button id="email-login-btn" style="background-color: #007bff; color: white;">Войти по Email</button>
     </div>
@@ -157,6 +152,7 @@
     const authContainer = document.getElementById('auth-container');
     const emailInput = document.getElementById('email-input');
     const passwordInput = document.getElementById('password-input');
+    const togglePasswordBtn = document.getElementById('toggle-password-btn');
 
     onAuthStateChanged(auth, (user) => { [3]
       if (user) {
@@ -172,6 +168,17 @@
         authContainer.style.display = 'flex';
         logoutBtn.style.display = 'none';
         userInfoDiv.innerHTML = '<p>Вы не авторизованы. Пожалуйста, войдите.</p>';
+      }
+    });
+
+    // Переключение видимости пароля
+    togglePasswordBtn.addEventListener('click', () => {
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        togglePasswordBtn.textContent = 'Скрыть пароль';
+      } else {
+        passwordInput.type = 'password';
+        togglePasswordBtn.textContent = 'Показать пароль';
       }
     });
 
