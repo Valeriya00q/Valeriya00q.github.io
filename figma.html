@@ -18,14 +18,13 @@
             line-height: 1.5;
         }
 
-        /* Общие стили для контейнера */
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
         }
 
-        /* Шапка (Header) */
+        /* Шапка */
         header {
             background-color: #7b7b7b;
             color: white;
@@ -36,6 +35,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .logo-area {
@@ -106,12 +107,124 @@
             width: 120px;
         }
 
+        /* Кнопка "Личный кабинет" */
         .login-btn {
             color: white;
             text-decoration: none;
+            cursor: pointer;
+            padding: 5px 10px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+        }
+        .login-btn:hover {
+            border-color: white;
         }
 
-        /* Блок информации о клинике */
+        /* Стили модального окна */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(255, 204, 213, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: #fff0f3; 
+            padding: 40px 50px;
+            border-radius: 80px; 
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            border: 3px solid #ffb3c1;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #ff4d6d;
+            font-weight: bold;
+            border: none;
+            background: none;
+            z-index: 10;
+        }
+
+        /* Звёздочки */
+        .star {
+            position: absolute;
+            user-select: none;
+            z-index: 0;
+            opacity: 0.65;
+            animation: spin 6s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Внутренние элементы формы */
+        .modal-content button { 
+            padding: 12px 20px; 
+            font-size: 16px; 
+            cursor: pointer; 
+            border: none; 
+            border-radius: 25px; 
+            margin: 8px 5px; 
+            transition: transform 0.2s, opacity 0.2s;
+            font-weight: bold;
+            z-index: 1;
+            width: 100%;
+        }
+        .modal-content button:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        #login-btn { background-color: #ff7597; color: white; }
+        #google-btn { background-color: #ff9ebb; color: white; }
+        #logout-btn { background-color: #d73a49; color: white; display: none; }
+        
+        #user-info { margin-top: 20px; text-align: center; z-index: 1; color: #4a001f; font-weight: bold; }
+        .avatar { width: 100px; height: 100px; border-radius: 50%; border: 3px solid #ffccd5; object-fit: cover; }
+        .cat-avatar { width: 120px; height: 120px; border-radius: 50%; border: 3px solid #ffb3c1; object-fit: cover; }
+        
+        .email-box { 
+            margin-top: 15px; 
+            padding: 10px 0 0 0; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 10px; 
+            width: 250px; 
+            z-index: 1;
+        }
+        
+        .email-box input { 
+            padding: 10px 15px; 
+            border: 2px solid #ffccd5; 
+            border-radius: 20px; 
+            outline: none;
+            font-size: 14px;
+            background-color: #fff;
+            width: 100%;
+        }
+        .email-box input:focus {
+            border-color: #ff85a1;
+        }
+
+        /* Остальной дизайн сайта */
         .info-section {
             background-color: #e0e0e0;
             padding: 30px 0;
@@ -168,7 +281,6 @@
             margin-bottom: 5px;
         }
 
-        /* Секция Врачи */
         .doctors-section {
             background-color: #e6e6e6;
             padding: 30px 0;
@@ -231,7 +343,6 @@
             margin-bottom: 2px;
         }
 
-        /* Секция Отзывы */
         .reviews-section {
             background-color: #dcdcdc;
             padding: 30px 0;
@@ -312,7 +423,6 @@
             color: #666;
         }
 
-        /* Подвал (Footer) */
         footer {
             background-color: #8c8c8c;
             color: white;
@@ -401,65 +511,30 @@
             opacity: 0.8;
         }
 
-        /* Адаптивность */
         @media (max-width: 900px) {
-            .doctors-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
-            .footer-grid {
-                grid-template-columns: 1fr;
-            }
-            .footer-links-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .copyright {
-                grid-column: 1 / -1;
-                text-align: left;
-            }
+            .doctors-grid { grid-template-columns: repeat(2, 1fr); }
+            .info-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-links-grid { grid-template-columns: repeat(2, 1fr); }
+            .copyright { grid-column: 1 / -1; text-align: left; }
+            .modal-content { padding: 20px; border-radius: 40px; }
         }
 
         @media (max-width: 600px) {
-            .header-content {
-                flex-direction: column;
-                gap: 15px;
-            }
-            .nav-links {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            .info-img-block {
-                flex-direction: column;
-            }
-            .info-img-placeholder {
-                width: 100%;
-            }
-            .doctors-grid {
-                grid-template-columns: 1fr;
-            }
-            .review-card {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-            }
-            .review-actions {
-                flex-direction: row;
-                justify-content: center;
-            }
-            .footer-links-grid {
-                grid-template-columns: 1fr;
-            }
-            .social-icons {
-                justify-content: flex-start;
-            }
+            .header-content { flex-direction: column; gap: 15px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+            .info-img-block { flex-direction: column; }
+            .info-img-placeholder { width: 100%; }
+            .doctors-grid { grid-template-columns: 1fr; }
+            .review-card { flex-direction: column; align-items: center; text-align: center; }
+            .review-actions { flex-direction: row; justify-content: center; }
+            .footer-links-grid { grid-template-columns: 1fr; }
+            .social-icons { justify-content: flex-start; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Шапка -->
     <header>
         <div class="container header-content">
             <div class="logo-area">
@@ -477,12 +552,75 @@
                     <span>&#128269;</span>
                     <input type="text" placeholder="">
                 </div>
-                <a href="#" class="login-btn">Личный кабинет</a>
+                <!-- Кнопка вызова модального окна -->
+                <a href="#" class="login-btn" id="open-modal-btn">Личный кабинет</a>
             </div>
         </div>
     </header>
 
-    <!-- Блок с информацией -->
+    <!-- МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-modal-btn">&times;</button>
+            
+            <!-- Звёздочки на фоне -->
+            <div class="star" style="top: 5%; left: 5%; font-size: 1.5rem; animation-duration: 4s;">⭐</div>
+            <div class="star" style="top: 15%; left: 25%; font-size: 2rem; animation-duration: 6s;">⭐</div>
+            <div class="star" style="top: 8%; right: 15%; font-size: 1.3rem; animation-duration: 5s;">⭐</div>
+            <div class="star" style="top: 25%; right: 35%; font-size: 2.5rem; animation-duration: 8s;">⭐</div>
+            <div class="star" style="top: 40%; left: 8%; font-size: 1.8rem; animation-duration: 7s;">⭐</div>
+            <div class="star" style="top: 55%; right: 5%; font-size: 2.2rem; animation-duration: 9s;">⭐</div>
+            <div class="star" style="bottom: 5%; left: 12%; font-size: 1.6rem; animation-duration: 5s;">⭐</div>
+            <div class="star" style="bottom: 20%; left: 45%; font-size: 2.4rem; animation-duration: 10s;">⭐</div>
+            <div class="star" style="bottom: 15%; right: 15%; font-size: 1.3rem; animation-duration: 4s;">⭐</div>
+            <div class="star" style="bottom: 35%; left: 30%; font-size: 1.7rem; animation-duration: 6.5s;">⭐</div>
+            <div class="star" style="top: 48%; left: 48%; font-size: 1.5rem; animation-duration: 5.5s;">⭐</div>
+            <div class="star" style="top: 70%; right: 28%; font-size: 2rem; animation-duration: 7.5s;">⭐</div>
+            <div class="star" style="bottom: 8%; right: 48%; font-size: 2.1rem; animation-duration: 8s;">⭐</div>
+            <div class="star" style="top: 75%; left: 6%; font-size: 2.3rem; animation-duration: 8.5s;">⭐</div>
+            <div class="star" style="top: 15%; right: 45%; font-size: 1.4rem; animation-duration: 4.5s;">⭐</div>
+
+            <div style="position: relative; display: inline-block; margin-bottom: 15px; z-index: 1;">
+                <img id="cat-avatar" class="cat-avatar" src="https://i.pinimg.com/564x/6a/1c/fe/6a1cfe590567a6d4a1699365ce7f107c.jpg" alt="Котик">
+                <button id="add-avatar-btn" style="
+                    position: absolute; 
+                    bottom: 5px; 
+                    right: 5px; 
+                    width: 32px; 
+                    height: 32px; 
+                    border-radius: 50%; 
+                    background-color: #ff85a1; 
+                    color: white; 
+                    border: 2px solid #fff0f3; 
+                    font-size: 18px; 
+                    display: flex; 
+                    align-items: center; 
+                    justify-content: center; 
+                    cursor: pointer; 
+                    padding: 0;
+                    margin: 0;
+                    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                ">+</button>
+                <input type="file" id="avatar-file-input" accept="image/*" style="display: none;">
+            </div>
+
+            <button id="login-btn">Войти через GitHub</button>
+            <button id="google-btn">Войти через Google</button>
+
+            <div class="email-box">
+                <input type="email" id="email-input" placeholder="Электронная почта">
+                <input type="password" id="password-input" placeholder="Пароль">
+                <button id="toggle-password-btn" style="background-color: #ffccd5; color: #4a001f; margin: 0;">Показать пароль</button>
+                <button id="register-btn" style="background-color: #ff85a1; color: white;">Регистрация</button>
+                <button id="email-login-btn" style="background-color: #ff4d6d; color: white;">Войти по Email</button>
+            </div>
+            
+            <button id="logout-btn">Выйти</button>
+            <div id="user-info">Проверка состояния...</div>
+        </div>
+    </div>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ САЙТА -->
     <section class="info-section">
         <div class="container">
             <div class="clinic-title">Ветеринарная клиника "Здоровые лапки"</div>
@@ -504,221 +642,193 @@
         </div>
     </section>
 
-    <!-- Секция Врачи -->
     <section class="doctors-section">
         <div class="container">
             <div class="doctors-title">Врачи</div>
             <div class="doctors-grid">
-                <!-- Врач 1 -->
-                <div class="doctor-card">
-                    <div class="doctor-img"></div>
-                    <div class="doctor-info-box">
-                        <strong>Фамилия имя</strong>
-                        <span>стаж работы</span>
-                        <span>специальность</span>
-                    </div>
-                </div>
-                <!-- Врач 2 -->
-                <div class="doctor-card">
-                    <div class="doctor-img"></div>
-                    <div class="doctor-info-box">
-                        <strong>Фамилия имя</strong>
-                        <span>стаж работы</span>
-                        <span>специальность</span>
-                    </div>
-                </div>
-                <!-- Врач 3 -->
-                <div class="doctor-card">
-                    <div class="doctor-img"></div>
-                    <div class="doctor-info-box">
-                        <strong>Фамилия имя</strong>
-                        <span>стаж работы</span>
-                        <span>специальность</span>
-                    </div>
-                </div>
-                <!-- Врач 4 -->
-                <div class="doctor-card">
-                    <div class="doctor-img"></div>
-                    <div class="doctor-info-box">
-                        <strong>Фамилия имя</strong>
-                        <span>стаж работы</span>
-                        <span>специальность</span>
-                    </div>
-                </div>
-                <!-- Врач 5 -->
-                <div class="doctor-card">
-                    <div class="doctor-img"></div>
-                    <div class="doctor-info-box">
-                        <strong>Фамилия имя</strong>
-                        <span>стаж работы</span>
-                        <span>специальность</span>
-                    </div>
-                </div>
-                <!-- Врач 6 -->
-                <div class="doctor-card">
-                    <div class="doctor-img"></div>
-                    <div class="doctor-info-box">
-                        <strong>Фамилия имя</strong>
-                        <span>стаж работы</span>
-                        <span>специальность</span>
-                    </div>
-                </div>
-                <!-- Врач 7 -->
-                <div class="doctor-card">
-                    <div class="doctor-img"></div>
-                    <div class="doctor-info-box">
-                        <strong>Фамилия имя</strong>
-                        <span>стаж работы</span>
-                        <span>специальность</span>
-                    </div>
-                </div>
-                <!-- Врач 8 -->
-                <div class="doctor-card">
-                    <div class="doctor-img"></div>
-                    <div class="doctor-info-box">
-                        <strong>Фамилия имя</strong>
-                        <span>стаж работы</span>
-                        <span>специальность</span>
-                    </div>
-                </div>
+                <div class="doctor-card"><div class="doctor-img"></div><div class="doctor-info-box"><strong>Фамилия имя</strong><span>стаж работы</span><span>специальность</span></div></div>
+                <div class="doctor-card"><div class="doctor-img"></div><div class="doctor-info-box"><strong>Фамилия имя</strong><span>стаж работы</span><span>специальность</span></div></div>
+                <div class="doctor-card"><div class="doctor-img"></div><div class="doctor-info-box"><strong>Фамилия имя</strong><span>стаж работы</span><span>специальность</span></div></div>
+                <div class="doctor-card"><div class="doctor-img"></div><div class="doctor-info-box"><strong>Фамилия имя</strong><span>стаж работы</span><span>специальность</span></div></div>
+                <div class="doctor-card"><div class="doctor-img"></div><div class="doctor-info-box"><strong>Фамилия имя</strong><span>стаж работы</span><span>специальность</span></div></div>
+                <div class="doctor-card"><div class="doctor-img"></div><div class="doctor-info-box"><strong>Фамилия имя</strong><span>стаж работы</span><span>специальность</span></div></div>
+                <div class="doctor-card"><div class="doctor-img"></div><div class="doctor-info-box"><strong>Фамилия имя</strong><span>стаж работы</span><span>специальность</span></div></div>
+                <div class="doctor-card"><div class="doctor-img"></div><div class="doctor-info-box"><strong>Фамилия имя</strong><span>стаж работы</span><span>специальность</span></div></div>
             </div>
         </div>
     </section>
 
-    <!-- Секция Отзывы -->
     <section class="reviews-section">
         <div class="container">
-            <div class="reviews-title">
-                <span>&#128100;</span> Отзывы о врачах
-            </div>
-            
-            <!-- Отзыв 1 -->
+            <div class="reviews-title"><span>&#128100;</span> Отзывы о врачах</div>
             <div class="review-card">
                 <div class="review-avatar"></div>
                 <div class="review-content">
                     <div class="review-author">Имя пользователя</div>
-                    <div class="review-details">
-                        <div>Оценка</div>
-                        <div>Комментарий</div>
-                        <div>Дата</div>
-                    </div>
+                    <div class="review-details"><div>Оценка</div><div>Комментарий</div><div>Дата</div></div>
                 </div>
-                <div class="review-actions">
-                    <span>&#128077;</span>
-                    <span>&#128078;</span>
-                </div>
+                <div class="review-actions"><span>&#128077;</span><span>&#128078;</span></div>
             </div>
-
-            <!-- Отзыв 2 -->
             <div class="review-card">
                 <div class="review-avatar"></div>
                 <div class="review-content">
                     <div class="review-author">Имя пользователя</div>
-                    <div class="review-details">
-                        <div>Оценка</div>
-                        <div>Комментарий</div>
-                        <div>Дата</div>
-                    </div>
+                    <div class="review-details"><div>Оценка</div><div>Комментарий</div><div>Дата</div></div>
                 </div>
-                <div class="review-actions">
-                    <span>&#128077;</span>
-                    <span>&#128078;</span>
-                </div>
+                <div class="review-actions"><span>&#128077;</span><span>&#128078;</span></div>
             </div>
         </div>
     </section>
 
-    <!-- Подвал -->
     <footer>
         <div class="container">
             <div class="footer-grid">
-                <div>
-                    <div class="footer-logo"></div>
-                </div>
+                <div><div class="footer-logo"></div></div>
                 <div class="footer-links-grid">
-                    <div class="footer-col">
-                        <h4>Услуги</h4>
-                        <ul>
-                            <li><a href="#">Вакцинация</a></li>
-                            <li><a href="#">Стерилизация</a></li>
-                            <li><a href="#">Диагностика</a></li>
-                            <li><a href="#">Хирургия</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-col">
-                        <h4>&nbsp;</h4>
-                        <ul>
-                            <li><a href="#">Офтальмология</a></li>
-                            <li><a href="#">Стоматология</a></li>
-                            <li><a href="#">Терапия</a></li>
-                            <li><a href="#">УЗИ диагностика</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-col">
-                        <h4>&nbsp;</h4>
-                        <ul>
-                            <li><a href="#">Лаборатория</a></li>
-                            <li><a href="#">Кардиология</a></li>
-                            <li><a href="#">Онкология</a></li>
-                            <li><a href="#">Ортопедия</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-col">
-                        <h4>&nbsp;</h4>
-                        <ul>
-                            <li><a href="#">Груминг</a></li>
-                            <li><a href="#">Зоогостиница</a></li>
-                            <li><a href="#">Вызов врача</a></li>
-                            <li><a href="#">Стационар</a></li>
-                        </ul>
-                    </div>
+                    <div class="footer-col"><h4>Услуги</h4><ul><li><a href="#">Вакцинация</a></li><li><a href="#">Стерилизация</a></li><li><a href="#">Диагностика</a></li><li><a href="#">Хирургия</a></li></ul></div>
+                    <div class="footer-col"><h4>&nbsp;</h4><ul><li><a href="#">Офтальмология</a></li><li><a href="#">Стоматология</a></li><li><a href="#">Терапия</a></li><li><a href="#">УЗИ диагностика</a></li></ul></div>
+                    <div class="footer-col"><h4>&nbsp;</h4><ul><li><a href="#">Лаборатория</a></li><li><a href="#">Кардиология</a></li><li><a href="#">Онкология</a></li><li><a href="#">Ортопедия</a></li></ul></div>
+                    <div class="footer-col"><h4>&nbsp;</h4><ul><li><a href="#">Груминг</a></li><li><a href="#">Зоогостиница</a></li><li><a href="#">Вызов врача</a></li><li><a href="#">Стационар</a></li></ul></div>
                 </div>
             </div>
-            
             <div class="footer-links-grid" style="margin-top: 20px;">
-                 <div class="footer-col">
-                    <h4>Клиника</h4>
-                    <ul>
-                        <li><a href="#">Врачи</a></li>
-                        <li><a href="#">Лицензии</a></li>
-                        <li><a href="#">Цены</a></li>
-                        <li><a href="#">Отзывы</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>&nbsp;</h4>
-                    <ul>
-                        <li><a href="#">О клинике</a></li>
-                        <li><a href="#">Документы</a></li>
-                        <li><a href="#">Контакты</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                     <h4>&nbsp;</h4>
-                </div>
-                 <div class="footer-col">
-                     <h4>&nbsp;</h4>
-                </div>
+                 <div class="footer-col"><h4>Клиника</h4><ul><li><a href="#">Врачи</a></li><li><a href="#">Лицензии</a></li><li><a href="#">Цены</a></li><li><a href="#">Отзывы</a></li></ul></div>
+                 <div class="footer-col"><h4>&nbsp;</h4><ul><li><a href="#">О клинике</a></li><li><a href="#">Документы</a></li><li><a href="#">Контакты</a></li></ul></div>
+                 <div class="footer-col"><h4>&nbsp;</h4></div><div class="footer-col"><h4>&nbsp;</h4></div>
             </div>
-
             <div class="footer-links-grid" style="margin-top: 10px;">
-                <div class="footer-col" style="grid-column: span 2;">
-                     <h4>Онлайн-консультация</h4>
-                </div>
+                <div class="footer-col" style="grid-column: span 2;"><h4>Онлайн-консультация</h4></div>
                 <div class="footer-col" style="grid-column: span 2; text-align: right;">
-                     <div class="social-icons">
-                         <a href="#" class="social-icon">VK</a>
-                         <a href="#" class="social-icon">TG</a>
-                     </div>
+                     <div class="social-icons"><a href="#" class="social-icon">VK</a><a href="#" class="social-icon">TG</a></div>
                 </div>
             </div>
-
-            <div class="copyright">
-                Политика конфиденциальности<br>
-                Создание и продвижение медицинских сайтов
-            </div>
+            <div class="copyright">Политика конфиденциальности<br>Создание и продвижение медицинских сайтов</div>
         </div>
     </footer>
 
+    <!-- СКРИПТЫ -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
+        import { 
+            getAuth, signInWithPopup, GithubAuthProvider, GoogleAuthProvider, 
+            createUserWithEmailAndPassword, signInWithEmailAndPassword, 
+            signOut, onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+
+        // ВСТАВЬ СВОИ КЛЮЧИ СЮДА (вместо ТВОЙ_API_KEY)
+        const firebaseConfig = {
+            apiKey: "ТВОЙ_API_KEY",
+            authDomain: "vvvv-6109a.firebaseapp.com",
+            projectId: "vvvv-6109a",
+            storageBucket: "vvvv-6109a.firebasestorage.app",
+            messagingSenderId: "41317582664",
+            appId: "1:41317582664:web:99f5b1e08ab2afbff2d57d",
+            measurementId: "G-F6C6BEHJBL"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const githubProvider = new GithubAuthProvider();
+        const googleProvider = new GoogleAuthProvider();
+
+        // Элементы модального окна
+        const authModal = document.getElementById('auth-modal');
+        const openModalBtn = document.getElementById('open-modal-btn');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        // Открытие и закрытие модального окна
+        openModalBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            authModal.style.display = 'flex';
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            authModal.style.display = 'none';
+        });
+
+        // Закрытие по клику вне окна
+        window.addEventListener('click', (event) => {
+            if (event.target === authModal) {
+                authModal.style.display = 'none';
+            }
+        });
+
+        // Элементы внутри формы
+        const loginBtn = document.getElementById('login-btn');
+        const googleBtn = document.getElementById('google-btn');
+        const registerBtn = document.getElementById('register-btn');
+        const emailLoginBtn = document.getElementById('email-login-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const userInfoDiv = document.getElementById('user-info');
+        const emailInput = document.getElementById('email-input');
+        const passwordInput = document.getElementById('password-input');
+        const togglePasswordBtn = document.getElementById('toggle-password-btn');
+        
+        const catAvatar = document.getElementById('cat-avatar');
+        const addAvatarBtn = document.getElementById('add-avatar-btn');
+        const avatarFileInput = document.getElementById('avatar-file-input');
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                document.querySelectorAll('.email-box, #login-btn, #google-btn').forEach(el => el.style.display = 'none');
+                logoutBtn.style.display = 'block';
+                userInfoDiv.innerHTML = `
+                    <p>Вы вошли как:</p>
+                    <strong>${user.displayName || 'Пользователь'}</strong><br>
+                    <span>${user.email || 'Email скрыт'}</span><br>
+                    <img class="avatar" src="${user.photoURL || 'https://placehold.co/100'}" alt="Аватар" style="margin-top: 10px;">
+                `;
+            } else {
+                document.querySelectorAll('.email-box, #login-btn, #google-btn').forEach(el => el.style.display = 'flex');
+                logoutBtn.style.display = 'none';
+                userInfoDiv.innerHTML = '<p>Вы не авторизованы.</p>';
+            }
+        });
+
+        addAvatarBtn.addEventListener('click', () => {
+            avatarFileInput.click();
+        });
+
+        avatarFileInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    catAvatar.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        togglePasswordBtn.addEventListener('click', () => {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                togglePasswordBtn.textContent = 'Скрыть пароль';
+            } else {
+                passwordInput.type = 'password';
+                togglePasswordBtn.textContent = 'Показать пароль';
+            }
+        });
+
+        loginBtn.addEventListener('click', async () => {
+            try { await signInWithPopup(auth, githubProvider); } catch (error) { console.error(error); alert("Ошибка: " + error.message); }
+        });
+
+        googleBtn.addEventListener('click', async () => {
+            try { await signInWithPopup(auth, googleProvider); } catch (error) { console.error(error); alert("Ошибка: " + error.message); }
+        });
+
+        registerBtn.addEventListener('click', async () => {
+            try { await createUserWithEmailAndPassword(auth, emailInput.value, passwordInput.value); } catch (error) { console.error(error); alert("Ошибка: " + error.message); }
+        });
+
+        emailLoginBtn.addEventListener('click', async () => {
+            try { await signInWithEmailAndPassword(auth, emailInput.value, passwordInput.value); } catch (error) { console.error(error); alert("Ошибка: " + error.message); }
+        });
+
+        logoutBtn.addEventListener('click', async () => {
+            try { await signOut(auth); } catch (error) { console.error(error); }
+        });
+    </script>
 </body>
 </html>
