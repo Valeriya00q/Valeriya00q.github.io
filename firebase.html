@@ -90,13 +90,24 @@
 </head>
 <body>
 
-  <div class="star" style="top: 8%; left: 8%; font-size: 2.2rem; animation-duration: 8s;">⭐</div>
-  <div class="star" style="top: 22%; right: 10%; font-size: 1.6rem; animation-duration: 5s;">⭐</div>
-  <div class="star" style="bottom: 12%; left: 14%; font-size: 2.5rem; animation-duration: 9s;">⭐</div>
-  <div class="star" style="bottom: 22%; right: 8%; font-size: 1.8rem; animation-duration: 6s;">⭐</div>
+  <!-- Много звёздочек на фоне -->
+  <div class="star" style="top: 5%; left: 5%; font-size: 1.5rem; animation-duration: 4s;">⭐</div>
+  <div class="star" style="top: 15%; left: 25%; font-size: 2rem; animation-duration: 6s;">⭐</div>
+  <div class="star" style="top: 8%; right: 15%; font-size: 1.3rem; animation-duration: 5s;">⭐</div>
+  <div class="star" style="top: 25%; right: 35%; font-size: 2.5rem; animation-duration: 8s;">⭐</div>
+  <div class="star" style="top: 40%; left: 8%; font-size: 1.8rem; animation-duration: 7s;">⭐</div>
+  <div class="star" style="top: 55%; right: 5%; font-size: 2.2rem; animation-duration: 9s;">⭐</div>
+  <div class="star" style="bottom: 5%; left: 12%; font-size: 1.6rem; animation-duration: 5s;">⭐</div>
+  <div class="star" style="bottom: 20%; left: 45%; font-size: 2.4rem; animation-duration: 10s;">⭐</div>
+  <div class="star" style="bottom: 15%; right: 15%; font-size: 1.3rem; animation-duration: 4s;">⭐</div>
+  <div class="star" style="bottom: 35%; left: 30%; font-size: 1.7rem; animation-duration: 6.5s;">⭐</div>
+  <div class="star" style="top: 48%; left: 48%; font-size: 1.5rem; animation-duration: 5.5s;">⭐</div>
+  <div class="star" style="top: 70%; right: 28%; font-size: 2rem; animation-duration: 7.5s;">⭐</div>
+  <div class="star" style="bottom: 8%; right: 48%; font-size: 2.1rem; animation-duration: 8s;">⭐</div>
+  <div class="star" style="top: 75%; left: 6%; font-size: 2.3rem; animation-duration: 8.5s;">⭐</div>
+  <div class="star" style="top: 15%; right: 45%; font-size: 1.4rem; animation-duration: 4.5s;">⭐</div>
 
   <div id="auth-container">
-    <!-- Аватарка котика сверху формы -->
     <img class="cat-avatar" src="https://i.pinimg.com/564x/6a/1c/fe/6a1cfe590567a6d4a1699365ce7f107c.jpg" alt="Котик">
 
     <button id="login-btn">Войти через GitHub</button>
@@ -105,7 +116,6 @@
     <div class="email-box">
       <input type="email" id="email-input" placeholder="Электронная почта">
       <input type="password" id="password-input" placeholder="Пароль">
-      <!-- Кнопка показать/скрыть пароль -->
       <button id="toggle-password-btn" style="background-color: #ffccd5; color: #4a001f; margin: 0 5px;">Показать пароль</button>
       <button id="register-btn" style="background-color: #28a745; color: white;">Регистрация</button>
       <button id="email-login-btn" style="background-color: #007bff; color: white;">Войти по Email</button>
@@ -171,7 +181,6 @@
       }
     });
 
-    // Переключение видимости пароля
     togglePasswordBtn.addEventListener('click', () => {
       if (passwordInput.type === 'password') {
         passwordInput.type = 'text';
