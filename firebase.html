@@ -276,5 +276,69 @@
       }
     });
   </script>
+  <div id="db-container" style="display: none; margin-top: 20px; border-top: 1px solid #ccc; padding-top: 10px;">
+  <h3>Запись в Realtime Database</h3>
+  <input type="text" id="db-input" placeholder="Введите текст">
+  <button id="db-save-btn">Сохранить</button>
+  <div id="db-output" style="margin-top: 10px; font-weight: bold;"></div>
+</div>
+import { 
+  getDatabase, 
+  ref, 
+  set, 
+  onValue 
+} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js";
+const db = getDatabase(app);
+const dbContainer = document.getElementById('db-container');
+const dbInput = document.getElementById('db-input');
+const dbSaveBtn = document.getElementById('db-save-btn');
+const dbOutput = document.getElementById('db-output');
+let unsubscribeDb = null; // Для очистки слушателя при выходе
+onAuthStateChanged(auth, (user) => { [3]
+  if (user) {
+    authContainer.style.display = 'none';
+    logoutBtn.style.display = 'inline-block';
+    userInfoDiv.innerHTML = `
+      <p>Вы вошли как:</p>
+      <strong>${user.displayName || 'Пользователь'}</strong><br>
+      <span>${user.email || 'Email скрыт'}</span><br>
+      <img class="avatar" src="${user.photoURL || 'https://placehold.co/100'}" alt="Аватар">
+    `;
+
+    // --- НАЧАЛО НОВОГО КОДА ДЛЯ РАБОТЫ С БД ---
+    dbContainer.style.display = 'block';
+    const userRef = ref(db, `users/${user.uid}`);
+
+    // Чтение данных в реальном времени
+    unsubscribeDb = onValue(userRef, (snapshot) => {
+      const data = snapshot.val();
+      dbOutput.textContent = data ? `Сохранено в БД: ${data.message}` : 'В базе данных пусто';
+    });
+
+    // Запись данных по кнопке
+    dbSaveBtn.onclick = async () => {
+      try {
+        await set(userRef, { message: dbInput.value });
+        dbInput.value = '';
+      } catch (error) {
+        console.error(error);
+        alert("Ошибка записи: " + error.message);
+      }
+    };
+    // --- КОНЕЦ НОВОГО КОДА ДЛЯ РАБОТЫ С БД ---
+
+  } else {
+    authContainer.style.display = 'flex';
+    logoutBtn.style.display = 'none';
+    userInfoDiv.innerHTML = '<p>Вы не авторизованы. Пожалуйста, войдите.</p>';
+
+    // Скрываем блок БД и отписываемся от обновлений при выходе
+    dbContainer.style.display = 'none';
+    if (unsubscribeDb) {
+      unsubscribeDb();
+      unsubscribeDb = null;
+    }
+  }
+});
 </body>
 </html>
