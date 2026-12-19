@@ -17,118 +17,36 @@
       position: relative;
       overflow: hidden;
     }
-
-    .star {
-      position: absolute;
-      user-select: none;
-      z-index: 0;
-      opacity: 0.65;
-      animation: spin 6s linear infinite;
-    }
-
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
+    .star { position: absolute; user-select: none; z-index: 0; opacity: 0.65; animation: spin 6s linear infinite; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     #auth-container {
-      background-color: #fff0f3; 
-      padding: 40px 50px;
-      border-radius: 80px; 
+      background-color: #fff0f3; padding: 40px 50px; border-radius: 80px; 
       box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      z-index: 1;
-      border: 3px solid #ffb3c1;
+      display: flex; flex-direction: column; align-items: center; z-index: 1; border: 3px solid #ffb3c1;
     }
-
-    button { 
-      padding: 12px 20px; 
-      font-size: 16px; 
-      cursor: pointer; 
-      border: none; 
-      border-radius: 25px; 
-      margin: 8px 5px; 
-      transition: transform 0.2s, opacity 0.2s;
-      font-weight: bold;
-    }
-    button:hover {
-      transform: scale(1.05);
-      opacity: 0.9;
-    }
-
+    button { padding: 12px 20px; font-size: 16px; cursor: pointer; border: none; border-radius: 25px; margin: 8px 5px; transition: transform 0.2s, opacity 0.2s; font-weight: bold; }
+    button:hover { transform: scale(1.05); opacity: 0.9; }
     #login-btn { background-color: #ff7597; color: white; width: 100%; }
     #google-btn { background-color: #ff9ebb; color: white; width: 100%; }
     #logout-btn { background-color: #d73a49; color: white; display: none; border-radius: 25px; z-index: 1; }
-    
     #user-info { margin-top: 20px; text-align: center; z-index: 1; color: #4a001f; font-weight: bold; }
     .avatar { width: 100px; height: 100px; border-radius: 50%; border: 3px solid #ffccd5; object-fit: cover; }
     .cat-avatar { width: 120px; height: 120px; border-radius: 50%; border: 3px solid #ffb3c1; object-fit: cover; }
-    
-    .email-box { 
-      margin-top: 15px; 
-      padding: 10px 0 0 0; 
-      display: flex; 
-      flex-direction: column; 
-      gap: 10px; 
-      width: 250px; 
-    }
-    
-    input { 
-      padding: 10px 15px; 
-      border: 2px solid #ffccd5; 
-      border-radius: 20px; 
-      outline: none;
-      font-size: 14px;
-      background-color: #fff;
-    }
-    input:focus {
-      border-color: #ff85a1;
-    }
+    .email-box { margin-top: 15px; padding: 10px 0 0 0; display: flex; flex-direction: column; gap: 10px; width: 250px; }
+    input { padding: 10px 15px; border: 2px solid #ffccd5; border-radius: 20px; outline: none; font-size: 14px; background-color: #fff; }
+    input:focus { border-color: #ff85a1; }
   </style>
 </head>
 <body>
 
   <!-- Звёздочки на фоне -->
-  <div class="star" style="top: 5%; left: 5%; font-size: 1.5rem; animation-duration: 4s;">⭐</div>
-  <div class="star" style="top: 15%; left: 25%; font-size: 2rem; animation-duration: 6s;">⭐</div>
-  <div class="star" style="top: 8%; right: 15%; font-size: 1.3rem; animation-duration: 5s;">⭐</div>
-  <div class="star" style="top: 25%; right: 35%; font-size: 2.5rem; animation-duration: 8s;">⭐</div>
-  <div class="star" style="top: 40%; left: 8%; font-size: 1.8rem; animation-duration: 7s;">⭐</div>
-  <div class="star" style="top: 55%; right: 5%; font-size: 2.2rem; animation-duration: 9s;">⭐</div>
-  <div class="star" style="bottom: 5%; left: 12%; font-size: 1.6rem; animation-duration: 5s;">⭐</div>
-  <div class="star" style="bottom: 20%; left: 45%; font-size: 2.4rem; animation-duration: 10s;">⭐</div>
-  <div class="star" style="bottom: 15%; right: 15%; font-size: 1.3rem; animation-duration: 4s;">⭐</div>
-  <div class="star" style="bottom: 35%; left: 30%; font-size: 1.7rem; animation-duration: 6.5s;">⭐</div>
-  <div class="star" style="top: 48%; left: 48%; font-size: 1.5rem; animation-duration: 5.5s;">⭐</div>
-  <div class="star" style="top: 70%; right: 28%; font-size: 2rem; animation-duration: 7.5s;">⭐</div>
-  <div class="star" style="bottom: 8%; right: 48%; font-size: 2.1rem; animation-duration: 8s;">⭐</div>
-  <div class="star" style="top: 75%; left: 6%; font-size: 2.3rem; animation-duration: 8.5s;">⭐</div>
-  <div class="star" style="top: 15%; right: 45%; font-size: 1.4rem; animation-duration: 4.5s;">⭐</div>
+  <div class="star" style="top: 5%; left: 5%; font-size: 1.5rem;">⭐</div>
+  <div class="star" style="top: 15%; left: 25%; font-size: 2rem;">⭐</div>
 
   <div id="auth-container">
     <div style="position: relative; display: inline-block; margin-bottom: 15px;">
       <img id="cat-avatar" class="cat-avatar" src="https://i.pinimg.com/564x/6a/1c/fe/6a1cfe590567a6d4a1699365ce7f107c.jpg" alt="Котик">
-      <button id="add-avatar-btn" style="
-        position: absolute; 
-        bottom: 5px; 
-        right: 5px; 
-        width: 32px; 
-        height: 32px; 
-        border-radius: 50%; 
-        background-color: #ff85a1; 
-        color: white; 
-        border: 2px solid #fff0f3; 
-        font-size: 18px; 
-        display: flex; 
-        align-items: center; 
-        justify-content: center; 
-        cursor: pointer; 
-        padding: 0;
-        margin: 0;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-      ">+</button>
+      <button id="add-avatar-btn" style="position: absolute; bottom: 5px; right: 5px; width: 32px; height: 32px; border-radius: 50%; background-color: #ff85a1; color: white; border: 2px solid #fff0f3; font-size: 18px; display: flex; align-items: center; justify-content: center;">+</button>
       <input type="file" id="avatar-file-input" accept="image/*" style="display: none;">
     </div>
 
@@ -142,6 +60,14 @@
       <button id="register-btn" style="background-color: #ff85a1; color: white;">Регистрация</button>
       <button id="email-login-btn" style="background-color: #ff4d6d; color: white;">Войти по Email</button>
     </div>
+  </div>
+
+  <!-- Контейнер Базы Данных -->
+  <div id="db-container" style="display: none; margin-top: 20px; border-top: 1px solid #ccc; padding-top: 10px; z-index: 1;">
+    <h3>Запись в Realtime Database</h3>
+    <input type="text" id="db-input" placeholder="Введите текст">
+    <button id="db-save-btn">Сохранить</button>
+    <div id="db-output" style="margin-top: 10px; font-weight: bold; color: #4a001f;"></div>
   </div>
 
   <button id="logout-btn">Выйти</button>
@@ -159,6 +85,12 @@
       signOut, 
       onAuthStateChanged 
     } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js"; [3]
+    import { 
+      getDatabase, 
+      ref, 
+      set, 
+      onValue 
+    } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAOuLCkuAqeq5GTzbWDRHxqQOhM0PZKnZE",
@@ -172,6 +104,8 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app); [2, 3]
+    const db = getDatabase(app);
+
     const githubProvider = new GithubAuthProvider();
     const googleProvider = new GoogleAuthProvider();
 
@@ -190,6 +124,12 @@
     const addAvatarBtn = document.getElementById('add-avatar-btn');
     const avatarFileInput = document.getElementById('avatar-file-input');
 
+    const dbContainer = document.getElementById('db-container');
+    const dbInput = document.getElementById('db-input');
+    const dbSaveBtn = document.getElementById('db-save-btn');
+    const dbOutput = document.getElementById('db-output');
+    let unsubscribeDb = null;
+
     onAuthStateChanged(auth, (user) => { [3]
       if (user) {
         authContainer.style.display = 'none';
@@ -200,24 +140,42 @@
           <span>${user.email || 'Email скрыт'}</span><br>
           <img class="avatar" src="${user.photoURL || 'https://placehold.co/100'}" alt="Аватар">
         `;
+
+        dbContainer.style.display = 'block';
+        const userRef = ref(db, `users/${user.uid}`);
+
+        unsubscribeDb = onValue(userRef, (snapshot) => {
+          const data = snapshot.val();
+          dbOutput.textContent = data ? `Сохранено в БД: ${data.message}` : 'В базе данных пусто';
+        });
+
+        dbSaveBtn.onclick = async () => {
+          try {
+            await set(userRef, { message: dbInput.value });
+            dbInput.value = '';
+          } catch (error) {
+            console.error(error);
+            alert("Ошибка записи: " + error.message);
+          }
+        };
       } else {
         authContainer.style.display = 'flex';
         logoutBtn.style.display = 'none';
         userInfoDiv.innerHTML = '<p>Вы не авторизованы. Пожалуйста, войдите.</p>';
+        dbContainer.style.display = 'none';
+        if (unsubscribeDb) {
+          unsubscribeDb();
+          unsubscribeDb = null;
+        }
       }
     });
 
-    addAvatarBtn.addEventListener('click', () => {
-      avatarFileInput.click();
-    });
-
+    addAvatarBtn.addEventListener('click', () => { avatarFileInput.click(); });
     avatarFileInput.addEventListener('change', (event) => {
       const file = event.target.files[0];
       if (file) {
         const reader = new FileReader();
-        reader.onload = (e) => {
-          catAvatar.src = e.target.result;
-        };
+        reader.onload = (e) => { catAvatar.src = e.target.result; };
         reader.readAsDataURL(file);
       }
     });
@@ -234,7 +192,9 @@
 
     loginBtn.addEventListener('click', async () => {
       try {
-        await signInWithPopup(auth, githubProvider);
+        const result = await signInWithPopup(auth, githubProvider);
+        // Автоматическая запись "ляляля лелеле" в БД при авторизации через GitHub
+        await set(ref(db, `users/${result.user.uid}`), { message: "ляляля лелеле" });
       } catch (error) {
         console.error(error);
         alert("Ошибка: " + error.message);
@@ -276,69 +236,5 @@
       }
     });
   </script>
-  <div id="db-container" style="display: none; margin-top: 20px; border-top: 1px solid #ccc; padding-top: 10px;">
-  <h3>Запись в Realtime Database</h3>
-  <input type="text" id="db-input" placeholder="Введите текст">
-  <button id="db-save-btn">Сохранить</button>
-  <div id="db-output" style="margin-top: 10px; font-weight: bold;"></div>
-</div>
-import { 
-  getDatabase, 
-  ref, 
-  set, 
-  onValue 
-} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js";
-const db = getDatabase(app);
-const dbContainer = document.getElementById('db-container');
-const dbInput = document.getElementById('db-input');
-const dbSaveBtn = document.getElementById('db-save-btn');
-const dbOutput = document.getElementById('db-output');
-let unsubscribeDb = null; // Для очистки слушателя при выходе
-onAuthStateChanged(auth, (user) => { [3]
-  if (user) {
-    authContainer.style.display = 'none';
-    logoutBtn.style.display = 'inline-block';
-    userInfoDiv.innerHTML = `
-      <p>Вы вошли как:</p>
-      <strong>${user.displayName || 'Пользователь'}</strong><br>
-      <span>${user.email || 'Email скрыт'}</span><br>
-      <img class="avatar" src="${user.photoURL || 'https://placehold.co/100'}" alt="Аватар">
-    `;
-
-    // --- НАЧАЛО НОВОГО КОДА ДЛЯ РАБОТЫ С БД ---
-    dbContainer.style.display = 'block';
-    const userRef = ref(db, `users/${user.uid}`);
-
-    // Чтение данных в реальном времени
-    unsubscribeDb = onValue(userRef, (snapshot) => {
-      const data = snapshot.val();
-      dbOutput.textContent = data ? `Сохранено в БД: ${data.message}` : 'В базе данных пусто';
-    });
-
-    // Запись данных по кнопке
-    dbSaveBtn.onclick = async () => {
-      try {
-        await set(userRef, { message: dbInput.value });
-        dbInput.value = '';
-      } catch (error) {
-        console.error(error);
-        alert("Ошибка записи: " + error.message);
-      }
-    };
-    // --- КОНЕЦ НОВОГО КОДА ДЛЯ РАБОТЫ С БД ---
-
-  } else {
-    authContainer.style.display = 'flex';
-    logoutBtn.style.display = 'none';
-    userInfoDiv.innerHTML = '<p>Вы не авторизованы. Пожалуйста, войдите.</p>';
-
-    // Скрываем блок БД и отписываемся от обновлений при выходе
-    dbContainer.style.display = 'none';
-    if (unsubscribeDb) {
-      unsubscribeDb();
-      unsubscribeDb = null;
-    }
-  }
-});
 </body>
 </html>
